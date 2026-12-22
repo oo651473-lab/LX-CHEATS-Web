@@ -1,0 +1,20 @@
+[package]
+name = "lx-cheats-app"
+version = "1.0.0"
+edition = "2021"
+
+[[bin]]
+name = "LX-CHEATS"
+path = "src/main.rs"
+
+[dependencies]
+tao = "0.30"
+wry = "0.47"
+
+[build-dependencies]
+winres = "0.1"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+strip = true
