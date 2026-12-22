@@ -1,0 +1,224 @@
+:root {
+  --fondo: #070709;
+  --fondo-alterno: #0c0c10;
+  --superficie: #121218;
+  --superficie-2: #181820;
+  --superficie-3: #22222c;
+
+  --borde: rgba(255, 255, 255, 0.09);
+  --borde-fuerte: rgba(255, 255, 255, 0.18);
+
+  --texto: #f8fafc;
+  --texto-suave: #cbd5e1;
+  --texto-tenue: #94a3b8;
+
+  --vino-900: #2a0408;
+  --vino-800: #450a0a;
+  --vino-700: #7f1d1d;
+  --vino-600: #991b1b;
+  --vino: #b91c1c;
+  --vino-500: #dc2626;
+  --rosa: #ef4444;
+  --rosa-claro: #fca5a5;
+  --degradado: linear-gradient(90deg, #ffffff 0%, #ef4444 55%, #dc2626 100%);
+  --degradado-boton: linear-gradient(135deg, #b91c1c 0%, #ef4444 100%);
+  --brillo: rgba(239, 68, 68, 0.42);
+
+  --ancho: 1180px;
+  --margen: 24px;
+  --radio: 18px;
+  --radio-medio: 12px;
+  --radio-chico: 8px;
+  --sombra: 0 40px 90px -40px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(255, 255, 255, 0.06);
+
+  --fuente: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+* { margin: 0; }
+
+[hidden] { display: none !important; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--fondo);
+  color: var(--texto);
+  font-family: var(--fuente);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img, svg { display: block; max-width: 100%; }
+
+img { height: auto; }
+
+a { color: inherit; }
+
+button { font: inherit; color: inherit; }
+
+ul[class], ol[class] { list-style: none; padding: 0; }
+
+code {
+  font-family: var(--mono);
+  font-size: 1em;
+  background: var(--superficie-3);
+  border: 1px solid var(--borde);
+  border-radius: 6px;
+  padding: 0.1em 0.4em;
+  overflow-wrap: anywhere;
+}
+
+::selection { background: var(--vino-500); color: #fff; }
+
+:focus-visible {
+  outline: 2px solid var(--rosa-claro);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+h1, h2, h3 {
+  color: var(--texto);
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(2.4rem, 4.4vw, 3.65rem);
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+}
+
+h2 {
+  font-size: clamp(1.9rem, 3.6vw, 2.9rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+h3 {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+p { color: var(--texto-suave); text-wrap: pretty; }
+
+.degradado {
+  background: linear-gradient(95deg, #f4eff1 0%, #e48aa2 45%, #da6e88 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+.ico {
+  width: 1.25em;
+  height: 1.25em;
+  flex: none;
+  fill: currentColor;
+}
+
+.ico-trazo {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.relleno { fill: currentColor; stroke: none; }
+
+.acento { stroke: var(--rosa); }
+
+.contenedor {
+  width: 100%;
+  max-width: var(--ancho);
+  margin-inline: auto;
+  padding-inline: var(--margen);
+}
+
+.oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.saltar {
+  position: absolute;
+  top: -100px;
+  left: 16px;
+  z-index: 200;
+  padding: 10px 16px;
+  background: var(--vino-600);
+  color: #fff;
+  border-radius: var(--radio-chico);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.saltar:focus { top: 12px; }
+
+.js .revelar {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.js .revelar.visible { opacity: 1; transform: none; }
+
+@keyframes latido {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.8); }
+}
+
+@keyframes flotar {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .js .revelar { opacity: 1; transform: none; }
+}
+
+@media (max-width: 640px) {
+  :root { --margen: 16px; }
+}
+
+body {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+input, textarea, code, pre, kbd, a[href^="mailto:"], .se-copia, .se-copia * {
+  -webkit-user-select: text;
+  user-select: text;
+}
